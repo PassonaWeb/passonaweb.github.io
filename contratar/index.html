@@ -243,7 +243,7 @@ $('#svcs').addEventListener('click', e => {
   if (S.sel.has(id)) S.sel.delete(id); else { S.sel.add(id); if (s.excl) S.sel.delete(s.excl); }
   renderSvcs(); updBar();
 });
-function abrirVideo(v) { const m = $('#mv'); m.src = `videos/${v}.mp4`; $('#modal').classList.add('on'); m.play().catch(() => {}); }
+function abrirVideo(v) { const m = $('#mv'); m.src = `videos/${v}.mp4`; m.muted = false; m.volume = 0.7; m.controls = true; $('#modal').classList.add('on'); m.play().catch(() => {}); }
 function fecharVideo() { $('#modal').classList.remove('on'); $('#mv').pause(); }
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') fecharVideo(); });
 
