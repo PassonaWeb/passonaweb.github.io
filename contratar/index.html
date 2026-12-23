@@ -97,6 +97,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:30px}
       <p class="sub">Escolha os serviços, veja os combos e preencha tudo em poucos minutos.</p>
       <div class="chips"><span class="chip">📋 Tabelas</span><span class="chip">🤖 ChatBots</span><span class="chip">📍 Google</span><span class="chip">🎬 Vídeos</span><span class="chip">📱 Redes</span></div>
       <div id="promoHero"></div>
+      <p style="margin-top:22px"><button class="btn" style="font-size:20px;padding:18px 46px" onclick="ir(1)">Começar →</button></p>
     </div>
   </section>
 
@@ -445,7 +446,7 @@ function ir(n) {
   $('#prog').innerHTML = Array.from({length: N_STEPS}, (_, i) => `<i class="${i < n || (n === 6) ? 'on' : i === n ? 'on' : ''}"></i>`).join('');
   $('#back').style.visibility = n > 0 && n < 6 ? 'visible' : 'hidden';
   $('#next').textContent = ROT[n] || '';
-  $('#bar').style.display = n === 6 ? 'none' : '';
+  $('#bar').style.display = n === 6 || n === 0 ? 'none' : '';
   if (n === 1) renderSvcs(); if (n === 2) renderCombos(); if (n === 3) renderForm(); if (n === 4) renderPay();
   updBar(); window.scrollTo({top: 0, behavior: 'smooth'});
 }
