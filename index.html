@@ -161,7 +161,7 @@ const S = [
 document.getElementById('grid').innerHTML = S.map(([v, t, d, p, m]) => `
   <div class="svc reveal"><div class="th" onclick="abrir('${v}')"><img src="contratar/videos/${v}.jpg" alt="" loading="lazy"><div class="pl"><b>▶</b></div><small>Ver exemplo</small></div>
   <div class="bd"><h3>${t}</h3><p>${d}</p><div class="pr">a partir de <b class="goldt">${p}</b> <em>${m}</em></div></div></div>`).join('');
-function abrir(v) { const m = document.getElementById('mv'); m.src = `contratar/videos/${v}.mp4`; document.getElementById('modal').classList.add('on'); m.play().catch(() => {}); }
+function abrir(v) { const m = document.getElementById('mv'); m.src = `contratar/videos/${v}.mp4`; m.muted = false; m.volume = 0.7; m.controls = true; document.getElementById('modal').classList.add('on'); m.play().catch(() => {}); }
 function fechar() { document.getElementById('modal').classList.remove('on'); document.getElementById('mv').pause(); }
 document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') fechar(); });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .12});
