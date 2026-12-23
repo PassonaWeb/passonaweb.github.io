@@ -149,7 +149,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:30px}
     <p class="sub">Leia com atenção. É curtinho!</p>
     <div class="terms">
       <h4>1. Serviços</h4><p>A Passo na Web vai entregar os serviços escolhidos nesta página, conforme a descrição de cada um. Prazos são combinados pelo WhatsApp depois do recebimento das informações e do pagamento.</p>
-      <h4>2. Pagamento</h4><p>A implantação é paga à vista ou 50% no início e 50% na entrega. Serviços com mensalidade começam a ser cobrados quando passam a funcionar; as mensalidades seguintes vencem todo mês na mesma data. Descontos de lançamento e Pix são aplicados sobre a implantação e não se acumulam somando (são aplicados um sobre o outro).</p>
+      <h4>2. Pagamento</h4><p>A implantação é paga à vista ou 50% no início e 50% na entrega. Serviços com mensalidade começam a ser cobrados quando passam a funcionar; as mensalidades seguintes vencem todo mês na mesma data. Descontos da oferta especial e Pix são aplicados sobre a implantação e não se acumulam somando (são aplicados um sobre o outro).</p>
       <h4>3. Cancelamento</h4><p>Serviços mensais podem ser cancelados a qualquer momento, avisando com 30 dias de antecedência. Com o cancelamento ou falta de pagamento, o serviço mensal (ex.: chatbot) é desligado. Perfis, páginas e contas (Google, Instagram) continuam sendo do cliente.</p>
       <h4>4. Acessos e contas</h4><p>O cliente continua dono das próprias contas. Os acessos são dados por convite (ex.: administrador no Google Meu Negócio, parceiro no Meta Business). A Passo na Web não pede senhas por este formulário.</p>
       <h4>5. Plataformas de terceiros</h4><p>Alguns serviços dependem de plataformas de terceiros (WhatsApp, Instagram, Google, Mercado Pago). A Passo na Web não se responsabiliza por mudanças, instabilidades ou bloqueios feitos por essas plataformas.</p>
@@ -378,7 +378,7 @@ function validarForm() {
 function calcular() {
   const p = pedido(); const forma = document.querySelector('[name=forma]:checked').value; const div = document.querySelector('[name=divisao]:checked').value;
   let impl = p.impl; const desc = [];
-  if (promoOn() && impl > 0) { const v = impl * CONFIG.descontoLancamento; desc.push({t: `🎉 Lançamento (${CONFIG.descontoLancamento * 100}% OFF – restam ${CONFIG.vagasLancamento} vagas)`, v}); impl -= v; }
+  if (promoOn() && impl > 0) { const v = impl * CONFIG.descontoLancamento; desc.push({t: `Oferta especial! Por tempo limitado (${CONFIG.descontoLancamento * 100}% OFF)`, v}); impl -= v; }
   if (forma === 'pix' && impl > 0) { const v = impl * CONFIG.descontoPix; desc.push({t: `💠 Pix (${CONFIG.descontoPix * 100}% OFF)`, v}); impl -= v; }
   const primeira = p.mes * (1 - CONFIG.descontoPrimeiraMensalidade);
   const agora = div === 'metade' ? impl / 2 : impl;
@@ -465,7 +465,7 @@ $('#next').onclick = async () => {
   ir(n + 1);
 };
 function alertBar(t) { const b = $('#barTot'); const old = b.innerHTML; b.innerHTML = `<b style="color:var(--red)">${t}</b>`; setTimeout(() => updBar(), 2200); }
-$('#promoHero').innerHTML = promoOn() ? `<div class="promo">🎉 Lançamento: 30% OFF na implantação · restam ${CONFIG.vagasLancamento} vagas</div>` : '';
+$('#promoHero').innerHTML = promoOn() ? `<div class="promo">Oferta especial! Por tempo limitado · 30% OFF na implantação</div>` : '';
 ir(0);
 </script>
 </body>
