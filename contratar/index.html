@@ -81,6 +81,37 @@ input[type=file]{color:var(--soft);font-size:13px}
 .modal .x{position:absolute;top:14px;right:16px;font-size:30px;background:none;border:0;color:#fff;cursor:pointer}
 .err{color:var(--red);font-size:13.5px;margin-top:8px;display:none}
 .done{text-align:center;padding:30px 0}.done .ok{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,var(--blue),var(--lilac))}
+
+.cat{grid-column:1/-1;margin:14px 0 0;font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:var(--ll);font-weight:700}
+.thumb.ic{display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,rgba(59,130,246,.25),rgba(168,85,247,.25))}
+.opt{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px;cursor:default}
+.opt .ln{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+.opt .ln span{color:var(--soft)}.opt .ln b{color:#fff;font-weight:600}
+.stp{display:inline-flex;align-items:center;gap:8px}.stp button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:#fff;font-size:17px;cursor:pointer;line-height:1}
+.stp i{font-style:normal;min-width:18px;text-align:center;font-weight:700}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{border:1.5px solid var(--line);background:#0d1436;color:var(--soft);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.seg button.on{border-color:var(--lilac);color:#fff;background:rgba(168,85,247,.18)}
+.tog{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--soft);cursor:pointer}.tog input{accent-color:var(--lilac);width:18px;height:18px}
+.note{font-size:12.5px;color:#f2d899}
+.incl{display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:99px;font-size:11.5px;font-weight:600;padding:3px 10px}
+.cmp h2{margin:22px 0 4px}.cmp .hint{color:var(--soft);font-size:13.5px;margin:0 0 8px}
+.combo .lst{margin:6px 0 0;padding-left:18px;color:var(--soft);font-size:13.5px}.combo .lst li{margin:2px 0}
+.combo .x{color:#f2d899;font-size:13px;margin-top:6px}
+.combo .pick{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;border:2px solid var(--line)}
+.combo{position:relative;padding-right:52px}
+.combo.sel .pick{background:var(--gold);border-color:var(--gold)}
+.combo.sel .pick::after{content:'✓';display:grid;place-items:center;height:100%;color:var(--navy);font-weight:800;font-size:14px}
+.quizg{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:720px){.quizg{grid-template-columns:1fr 1fr}}
+.qz{display:flex;align-items:center;gap:14px;background:rgba(20,28,69,.92);border:2px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;font-weight:500;font-size:15px;transition:.2s}
+.qz .qi{font-size:26px;width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.06)}
+.qz span:nth-child(2){flex:1}.qz i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none}
+.qz.sel{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--blue),var(--lilac)) border-box}
+.qz.sel i{background:linear-gradient(135deg,var(--blue),var(--lilac));border-color:transparent}
+.sub2{margin:-2px 0 4px 14px;padding-left:12px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.opt .ln small{color:var(--soft);font-size:12px;font-weight:400}
+.opt .ln span b{color:#fff}
+.price s.old,.bar s.old{color:var(--soft);font-size:14px;font-weight:500}.price .off{background:#22c55e;color:#062b14;font-weight:800;font-size:12px;padding:3px 8px;border-radius:999px;align-self:center}
+.bar .offb{color:#4ade80;font-weight:700}
 footer{text-align:center;color:var(--soft);font-size:13px;margin-top:30px}
 </style>
 </head>
@@ -95,36 +126,49 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:30px}
       <img src="logo.png" alt="">
       <h1>Vamos dar o <span class="grad">próximo passo</span>?</h1>
       <p class="sub">Escolha os serviços, veja os combos e preencha tudo em poucos minutos.</p>
-      <div class="chips"><span class="chip">📋 Tabelas</span><span class="chip">🤖 ChatBots</span><span class="chip">📍 Google</span><span class="chip">🎬 Vídeos</span><span class="chip">📱 Redes</span></div>
+      <div class="chips"><span class="chip">🤖 ChatBots</span><span class="chip">📊 Finanças</span><span class="chip">🛒 Pedidos online</span><span class="chip">📍 Google</span><span class="chip">🌐 Sites</span><span class="chip">📱 Redes</span><span class="chip">🎬 Vídeos</span><span class="chip">🎨 Artes</span></div>
       <div id="promoHero"></div>
       <p style="margin-top:22px"><button class="btn" style="font-size:20px;padding:18px 46px" onclick="ir(1)">Começar →</button></p>
     </div>
   </section>
 
-  <!-- 1 serviços -->
+  <!-- 1 questionário -->
   <section class="step" data-step="1">
+    <h1>O que você <span class="grad">procura</span>?</h1>
+    <p class="sub">Marque uma ou mais opções e a gente mostra os serviços que mais combinam com você.</p>
+    <p style="margin:-8px 0 16px"><a href="#" onclick="pularQuiz();return false" style="color:var(--ll);font-weight:600">Pular e ver todos os serviços →</a></p>
+    <div id="quiz" class="quizg"></div>
+    <p style="text-align:center;margin-top:18px"><a href="#" onclick="pularQuiz();return false" style="color:var(--soft)">Pular e ver todos os serviços →</a></p>
+  </section>
+
+  <!-- 2 serviços -->
+  <section class="step" data-step="2">
     <h1>Escolha os <span class="grad">serviços</span></h1>
     <p class="sub">Toque pra selecionar. Pode escolher mais de um. Toque em <b>▶ Exemplo</b> pra entender cada serviço.</p>
     <div class="grid" id="svcs"></div>
   </section>
 
-  <!-- 2 combos -->
-  <section class="step" data-step="2">
-    <h1>Quer economizar com um <span class="goldt">combo</span>?</h1>
-    <p class="sub" id="comboSub">Juntando serviços você paga menos.</p>
+  <!-- 2 comparação -->
+  <section class="step cmp" data-step="3">
+    <h1>Escolha a opção que <span class="goldt">vale mais a pena</span></h1>
+    <p class="sub">Toque na opção que você prefere.</p>
+    <h2>Serviços selecionados</h2>
+    <p class="hint">Só o que você escolheu, com a Oferta especial aplicada.</p>
+    <div id="cmpSel"></div>
+    <h2>Combos sugeridos</h2>
+    <p class="hint">Pacotes com os serviços que você escolheu, por um preço menor.</p>
     <div id="combos"></div>
-    <div class="combo" data-combo="" id="noCombo"><div><h3>Não, obrigado</h3><p>Seguir só com o que eu escolhi.</p></div></div>
   </section>
 
   <!-- 3 perguntas -->
-  <section class="step" data-step="3">
+  <section class="step" data-step="4">
     <h1>Conta pra gente sobre o <span class="grad">seu negócio</span></h1>
     <p class="sub">Só aparecem as perguntas dos serviços que você escolheu. Campos com * são obrigatórios.</p>
     <form id="form" onsubmit="return false"></form>
   </section>
 
   <!-- 4 pagamento -->
-  <section class="step" data-step="4">
+  <section class="step" data-step="5">
     <h1>Forma de <span class="grad">pagamento</span></h1>
     <p class="sub">O link de pagamento do Mercado Pago é enviado no seu WhatsApp em até 24h.</p>
     <h2>Como pagar</h2>
@@ -144,12 +188,12 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:30px}
   </section>
 
   <!-- 5 termos -->
-  <section class="step" data-step="5">
+  <section class="step" data-step="6">
     <h1>Termos e <span class="grad">privacidade</span></h1>
     <p class="sub">Leia com atenção. É curtinho!</p>
     <div class="terms">
       <h4>1. Serviços</h4><p>A Passo na Web vai entregar os serviços escolhidos nesta página, conforme a descrição de cada um. Prazos são combinados pelo WhatsApp depois do recebimento das informações e do pagamento.</p>
-      <h4>2. Pagamento</h4><p>A implantação é paga à vista ou 50% no início e 50% na entrega. Serviços com mensalidade começam a ser cobrados quando passam a funcionar; as mensalidades seguintes vencem todo mês na mesma data. Descontos da oferta especial e Pix são aplicados sobre a implantação e não se acumulam somando (são aplicados um sobre o outro).</p>
+      <h4>2. Pagamento</h4><p>A implantação é paga à vista ou 50% no início e 50% na entrega. Serviços com mensalidade começam a ser cobrados quando passam a funcionar; as mensalidades seguintes vencem todo mês na mesma data. A oferta especial vale só para serviços avulsos (fora de combos). Os descontos são aplicados sobre o valor único e não se somam (um é aplicado sobre o outro). Combos já têm preço reduzido. Não há fidelidade nos serviços mensais.</p>
       <h4>3. Cancelamento</h4><p>Serviços mensais podem ser cancelados a qualquer momento, avisando com 30 dias de antecedência. Com o cancelamento ou falta de pagamento, o serviço mensal (ex.: chatbot) é desligado. Perfis, páginas e contas (Google, Instagram) continuam sendo do cliente.</p>
       <h4>4. Acessos e contas</h4><p>O cliente continua dono das próprias contas. Os acessos são dados por convite (ex.: administrador no Google Meu Negócio, parceiro no Meta Business). A Passo na Web não pede senhas por este formulário.</p>
       <h4>5. Plataformas de terceiros</h4><p>Alguns serviços dependem de plataformas de terceiros (WhatsApp, Instagram, Google, Mercado Pago). A Passo na Web não se responsabiliza por mudanças, instabilidades ou bloqueios feitos por essas plataformas.</p>
@@ -164,7 +208,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:30px}
   </section>
 
   <!-- 6 enviado -->
-  <section class="step" data-step="6">
+  <section class="step" data-step="7">
     <div class="done">
       <div class="ok">✓</div>
       <h1>Pedido <span class="grad">enviado!</span></h1>
@@ -187,126 +231,302 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:30px}
 <script>
 // ================= CONFIGURAÇÃO (edite aqui) =================
 const CONFIG = {
-  vagasLancamento: 5,            // quantas vagas com 30% OFF ainda restam (0 = esconde a promoção)
-  descontoLancamento: 0.30,
+  ofertaAtiva: true,             // Oferta especial (true = mostra, false = esconde)
+  descontoOferta: 0.15,          // vale só pra serviços avulsos (fora de combo)
+  descontoOfertaMais: 0.18,      // com 3 ou mais serviços avulsos
+  minServicosMais: 3,
   descontoPix: 0.10,
   descontoPrimeiraMensalidade: 0.50,
   acrescimo6x: 0.15,             // estimativa do juros do cartão em 6x (o valor exato aparece no Mercado Pago)
-  whatsapp: '5511915106102',                  // seu WhatsApp com DDI+DDD, só números (ex: 5511999999999)
-  endpoint: 'https://script.google.com/macros/s/AKfycby7o1FYtzBdSLlHVPloOwTCzXArnzPVfH2_sAgZ4XK81AZvRvtxru2pvaU7aYAerRu9/exec',                  // URL do Google Apps Script que guarda os pedidos
+  whatsapp: '5511915106102',
+  endpoint: 'https://script.google.com/macros/s/AKfycby7o1FYtzBdSLlHVPloOwTCzXArnzPVfH2_sAgZ4XK81AZvRvtxru2pvaU7aYAerRu9/exec',
 };
-const SVCS = [
-  {id:'tabela', nome:'Tabela de preços e cardápio', d:'Arte bonita pra postar, mandar no WhatsApp e imprimir.', inc:['Layout com a sua identidade visual','Versão pra Instagram, WhatsApp e impressão','Ajustes inclusos'], impl:80, mes:0, video:'tabela'},
-  {id:'bot', nome:'ChatBot Básico (WhatsApp)', d:'Responde seus clientes na hora, 24h, e chama um atendente quando precisa.', inc:['Menu automático com suas respostas','Encaminha pro atendente certo','Funciona 24h, todos os dias'], impl:300, mes:79, req:'Chip exclusivo pro WhatsApp do negócio', video:'chatbot', excl:'botplus'},
-  {id:'botplus', nome:'ChatBot+ com agenda', d:'Agenda sozinho, manda lembrete e tem painel do dono com relatórios.', inc:['Tudo do ChatBot Básico','Agendamento direto na Agenda do Google','Lembrete 1 dia antes + avisos de remarcação','Painel do dono: agenda, folgas, faturamento'], impl:600, mes:149, req:'Chip exclusivo + e-mail Google', video:'chatbotplus', excl:'bot'},
-  {id:'gmn', nome:'Google Meu Negócio', d:'Seu negócio aparece no Google e no Maps quando procuram "perto de mim".', inc:['Perfil completo (horário, fotos, contato)','Categoria e descrição otimizadas','Link direto pro seu WhatsApp'], impl:150, mes:0, req:'Perfil fica na sua conta Google', video:'google'},
-  {id:'videos', nome:'Vídeos pra Instagram e TikTok', d:'Reels que mostram seu trabalho e chamam cliente novo.', inc:['Roteiro, gravação/edição e legenda','Formato vertical pra Reels e TikTok'], impl:0, mes:60, porVideo:true, video:'videos'},
-  {id:'redes', nome:'Gestão de redes sociais', d:'Posts, legendas e constância pra sua página crescer todo mês.', inc:['12 posts por mês','Legendas e hashtags','Agendamento e relatório mensal'], impl:0, mes:500, video:'redes'},
+
+// Itens com preço (unidades). impl = valor único, mes = mensalidade
+const U = {
+  'link':           {n: 'Link da Bio', impl: 100},
+  'gmn':            {n: 'Google Meu Negócio', impl: 150},
+  'gmn.aval':       {n: 'Gestão de avaliações do Google', mes: 50},
+  'site':           {n: 'Site Personalizado (a partir de)', impl: 200},
+  'site.manut':     {n: 'Manutenção do site', mes: 40},
+  'cardapio.digital': {n: 'Cardápio Digital (só visual)', impl: 110},
+  'cardapio.online':  {n: 'Cardápio Online (com pedidos)', impl: 300, mes: 39},
+  'cardapio.qr':    {n: 'QR Code do cardápio', impl: 5},
+  'artes.qr':       {n: 'QR Code à sua escolha', impl: 20},
+  'artes.avulsa':   {n: 'Arte avulsa', impl: 40},
+  'artes.pacote5':  {n: 'Pacote com 5 artes customizáveis', impl: 170},
+  'artes.mensal':   {n: 'Pacote de Artes mensal (8 por mês)', mes: 220},
+  'wabiz':          {n: 'Configuração do WhatsApp Business', impl: 100},
+  'fin':            {n: 'Assistente Financeiro', impl: 250, mes: 59},
+  'bot':            {n: 'ChatBot Básico', impl: 300, mes: 79},
+  'botplus':        {n: 'ChatBot Plus', impl: 600, mes: 149},
+  'videos.30':      {n: 'Vídeo de até 30s', impl: 60},
+  'videos.60':      {n: 'Vídeo de até 1 min', impl: 100},
+  'videos.plano':   {n: 'Plano mensal de vídeos (2 de até 30s por mês)', mes: 100},
+  'redes.gestao':   {n: 'Gestão de Redes Sociais', mes: 500},
+};
+
+const CATS = [
+  ['WhatsApp e Automação', ['botplus', 'bot', 'fin', 'cardapio', 'wabiz']],
+  ['Google e Sites', ['gmn', 'site']],
+  ['Redes Sociais e Vídeos', ['redes', 'videos']],
+  ['Artes e Link da Bio', ['artes', 'link']],
 ];
+// Questionário inicial: opção -> serviços recomendados
+const QUIZ = [
+  ['atender', '🤖', 'Responder clientes no WhatsApp automaticamente', ['bot', 'botplus']],
+  ['agenda', '📅', 'Organizar agenda e horários', ['botplus']],
+  ['financas', '📊', 'Controlar gastos, vendas e lucro', ['fin']],
+  ['pedidos', '🛒', 'Receber pedidos online ou ter um cardápio digital', ['cardapio']],
+  ['zap', '💬', 'Deixar meu WhatsApp mais profissional', ['wabiz']],
+  ['google', '📍', 'Aparecer no Google e no Maps', ['gmn']],
+  ['site', '🌐', 'Ter um site', ['site']],
+  ['redes', '📱', 'Cuidar das redes sociais', ['redes']],
+  ['videos', '🎬', 'Vídeos de divulgação', ['videos']],
+  ['artes', '🎨', 'Artes, tabelas e QR codes pra loja', ['artes']],
+  ['links', '🔗', 'Juntar meus links num lugar só', ['link']],
+];
+
+const SVCS = {
+  link: {nome: 'Link da Bio', video: 'link', d: 'Uma página com botões que junta todos os links do seu negócio. Ideal pra bio do Instagram.',
+    inc: ['WhatsApp, Instagram, cardápio, localização e avaliação no Google', 'Com as cores e a cara do seu negócio'], preco: 'R$ 100', obs: 'Alterações futuras: R$ 20 cada'},
+  gmn: {nome: 'Google Meu Negócio', video: 'google', d: 'Seu negócio aparece no Google e no Maps quando procuram "perto de mim".',
+    inc: ['Perfil completo (horário, fotos, contato)', 'Categoria e descrição otimizadas', 'Link direto pro seu WhatsApp'], preco: 'R$ 150', req: 'Perfil fica na sua conta Google'},
+  site: {nome: 'Site Personalizado', video: 'site', d: 'Um site sob medida, do jeito que você quiser. O valor final depende do tamanho e da complexidade.',
+    inc: ['Layout feito pro seu negócio', 'Funciona no celular e no computador', 'Domínio (.com.br) pago pelo cliente, cerca de R$ 40/ano'], preco: 'a partir de R$ 200'},
+  artes: {nome: 'Tabelas e Artes', video: 'tabela', d: 'Artes digitais ou impressas pro seu negócio. Escolha os itens e a quantidade.',
+    inc: [], preco: 'a partir de R$ 20'},
+  cardapio: {nome: 'Cardápio', video: 'cardapio', d: 'Escolha entre o Cardápio Digital (só visual) ou o Cardápio Online, onde o cliente já faz o pedido.',
+    inc: [], preco: 'a partir de R$ 110'},
+  wabiz: {nome: 'Configuração do WhatsApp Business', video: 'whatsapp', d: 'Seu WhatsApp Business configurado e pronto pra vender.',
+    inc: ['Perfil completo e catálogo de produtos', 'Mensagem de boas-vindas e de ausência', 'Respostas rápidas e etiquetas, com textos prontos'], preco: 'R$ 100'},
+  fin: {nome: 'Assistente Financeiro', video: 'financeiro', d: 'Você manda pelo WhatsApp seus gastos, vendas e movimento, e o assistente organiza tudo.',
+    inc: ['Aceita mensagem, planilha, PDF ou foto da nota', 'Gera planilhas, gráficos e resumos', 'Ganhos, gastos, lucro e produtos mais vendidos', 'Não precisa ter ChatBot na loja'], preco: 'R$ 250', mes: 'R$ 59/mês'},
+  bot: {nome: 'ChatBot Básico', video: 'chatbot', d: 'Responde seus clientes na hora, 24h, anota pedidos e chama um atendente quando precisa.',
+    inc: ['Menu automático com suas respostas', 'Encaminha pro atendente certo', 'Funciona 24h, todos os dias'], preco: 'R$ 300', mes: 'R$ 79/mês', req: 'Chip exclusivo pro WhatsApp do negócio'},
+  botplus: {nome: 'ChatBot Plus', video: 'chatbotplus', d: 'Tudo do ChatBot Básico, mais agenda, lembretes, painel do dono e Assistente Financeiro.',
+    inc: ['Agendamento direto na Agenda do Google', 'Lembretes e avisos de remarcação', 'Pedidos enviados direto pra equipe', 'Painel do dono e relatórios pelo WhatsApp', 'Assistente Financeiro incluso'], preco: 'R$ 600', mes: 'R$ 149/mês', req: 'Chip exclusivo + e-mail Google'},
+  videos: {nome: 'Edição de Vídeos para Instagram e TikTok', video: 'videos', d: 'Você manda as gravações (e a narração, se quiser) e eu edito no estilo das redes.',
+    inc: ['Cortes, legendas, música e efeitos', 'Formato vertical pra Reels e TikTok'], preco: 'R$ 60', mes: 'por vídeo'},
+  redes: {nome: 'Gestão de Redes Sociais', video: 'redes', d: 'A gente cuida do seu Instagram e do seu Google Meu Negócio todo mês.',
+    inc: ['Artes, legendas e postagens no Instagram', 'Postagens e respostas às avaliações no Google', 'Sem fidelidade'], preco: 'R$ 500', mes: '/mês'},
+};
+
 const COMBOS = [
-  {id:'vitrine', nome:'Combo Vitrine', itens:['tabela','gmn'], impl:199, mes:0},
-  {id:'atendimento', nome:'Combo Atendimento', itens:['bot','tabela','gmn'], impl:449, mes:79},
-  {id:'agenda', nome:'Combo Agenda Cheia', itens:['botplus','tabela','gmn'], impl:699, mes:149, top:true},
-  {id:'redes', nome:'Combo Redes', itens:['redes','videos'], impl:0, mes:599, videos:4},
-  {id:'completo', nome:'Combo Completo', itens:['botplus','tabela','gmn','redes','videos'], impl:699, mes:699, videos:4},
+  {id: 'agenda', nome: 'Combo Agenda Cheia', d: 'Pra quem trabalha com horário marcado', inc: {'botplus': 1, 'gmn': 1, 'link': 1}, impl: 679, mes: 149, top: true},
+  {id: 'atendimento', nome: 'Combo Atendimento', d: 'Cliente respondido na hora e loja no Google', inc: {'bot': 1, 'wabiz': 1, 'gmn': 1}, impl: 439, mes: 79},
+  {id: 'completo', nome: 'Combo Completo', d: 'Tudo pra sua loja crescer', inc: {'botplus': 1, 'gmn': 1, 'link': 1, 'redes.gestao': 1}, impl: 679, mes: 599},
+  {id: 'restaurante', nome: 'Combo Restaurante', d: 'Pra pizzarias, lanchonetes e delivery', inc: {'cardapio.online': 1, 'artes.avulsa': 1, 'wabiz': 1, 'artes.qr': 1}, impl: 369, mes: 29},
+  {id: 'conteudo', nome: 'Combo Conteúdo', d: 'Artes e vídeos todo mês pra você postar', inc: {'artes.mensal': 1, 'videos.plano': 1}, impl: 0, mes: 279},
+  {id: 'redespro', nome: 'Combo Redes Pro', d: 'Perfil cuidado por completo, com vídeos', inc: {'redes.gestao': 1, 'videos.plano': 2}, impl: 0, mes: 599},
+  {id: 'vitrine', nome: 'Combo Vitrine', d: 'Pra começar a aparecer na internet', inc: {'link': 1, 'gmn': 1, 'artes.qr': 1}, impl: 215, mes: 0},
 ];
+const CONFLITOS = [['bot', 'botplus'], ['cardapio.digital', 'cardapio.online']];
 // ============================================================
 
 const brl = v => 'R$ ' + (Math.round(v * 100) / 100).toLocaleString('pt-BR', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2});
 const $ = s => document.querySelector(s);
-const S = {sel: new Set(), qtdVideos: 4, combo: '', step: 0};
-const svc = id => SVCS.find(s => s.id === id);
-const N_STEPS = 6;
-const promoOn = () => CONFIG.vagasLancamento > 0;
+const N_STEPS = 7;
+const ARTES = [ // ordem de preço
+  ['qr', 'QR Code à sua escolha', 'Site, link da bio, cardápio, Instagram, avaliação no Google...', 20, false],
+  ['avulsa', 'Arte avulsa', 'Cartaz, banner, post, panfleto, tabela de preços ou cardápio', 40, false],
+  ['pacote5', 'Pacote com 5 artes customizáveis', 'Você escolhe o que é cada uma das 5', 170, false],
+  ['mensal', 'Pacote de Artes mensal', '8 artes novas todo mês, pra quem posta sempre. Sem fidelidade', 220, true],
+];
+const S = {
+  sel: new Set(), step: 0, escolha: 'avulso', quiz: new Set(), rec: new Set(),
+  op: {gmnAval: false, siteManut: false,
+    artes: {qr: 0, avulsa: 0, pacote5: 0, mensal: 0}, imp: {}, cop: {},
+    card: 'online', cardQr: 'nao', cardQrCop: 1,
+    vid30: 1, vid60: 0, vidPlano: 0},
+};
+
+// ---------- unidades escolhidas ----------
+function unidades() {
+  const u = {}; const add = (k, q = 1) => { if (q > 0) u[k] = (u[k] || 0) + q; };
+  const o = S.op;
+  if (S.sel.has('link')) add('link');
+  if (S.sel.has('gmn')) { add('gmn'); if (o.gmnAval) add('gmn.aval'); }
+  if (S.sel.has('site')) { add('site'); if (o.siteManut) add('site.manut'); }
+  if (S.sel.has('artes')) Object.entries(o.artes).forEach(([k, q]) => add('artes.' + k, q));
+  if (S.sel.has('cardapio')) { add('cardapio.' + o.card); if (o.cardQr === 'online') add('cardapio.qr'); }
+  ['wabiz', 'bot', 'botplus'].forEach(k => S.sel.has(k) && add(k));
+  if (S.sel.has('fin') && !S.sel.has('botplus')) add('fin');
+  if (S.sel.has('videos')) { add('videos.30', o.vid30); add('videos.60', o.vid60); add('videos.plano', o.vidPlano); }
+  if (S.sel.has('redes')) add('redes.gestao');
+  return u;
+}
+const valor = (u) => Object.entries(u).reduce((a, [k, q]) => ({impl: a.impl + (U[k].impl || 0) * q, mes: a.mes + (U[k].mes || 0) * q}), {impl: 0, mes: 0});
+const base = k => k.split('.')[0];
+const nomeU = (k, q) => (q > 1 ? q + 'x ' : '') + U[k].n;
+function impressos() { // lista de itens impressos (texto)
+  const o = S.op, out = [];
+  if (S.sel.has('artes')) ARTES.forEach(([k, n, , , men]) => { if (!men && o.artes[k] && o.imp[k]) out.push(`${n}, ${o.cop[k] || 1} cópia(s)`); });
+  if (S.sel.has('cardapio') && o.cardQr === 'impresso') out.push(`QR Code do cardápio, ${o.cardQrCop} cópia(s)`);
+  return out;
+}
 
 // ---------- serviços ----------
+function stp(key, val) { return `<span class="stp"><button data-stp="${key}" data-d="-1">−</button><i>${val}</i><button data-stp="${key}" data-d="1">+</button></span>`; }
+const passoCop = (v, d) => d > 0 ? (v < 5 ? 5 : v + 5) : (v <= 5 ? 1 : v - 5); // 1, 5, 10, 15...
+function opcoes(id) {
+  const o = S.op;
+  if (id === 'gmn') return `<label class="tog"><input type="checkbox" data-tog="gmnAval" ${o.gmnAval ? 'checked' : ''}> Gestão de avaliações (respondemos todas): + R$ 50/mês</label>`;
+  if (id === 'site') return `<label class="tog"><input type="checkbox" data-tog="siteManut" ${o.siteManut ? 'checked' : ''}> Manutenção (alterações e correções): + R$ 40/mês</label><div class="note">Sem manutenção, cada alteração futura é orçada à parte.</div>`;
+  if (id === 'artes') return ARTES.map(([k, n, d, p, men]) => `<div class="ln"><span><b>${n}</b> ${brl(p)}${men ? '/mês' : ''}<br><small>${d}</small></span>${stp('artes.' + k, o.artes[k])}</div>` +
+      (!men && o.artes[k] ? `<div class="sub2"><label class="tog"><input type="checkbox" data-imp="${k}" ${o.imp[k] ? 'checked' : ''}> Quero impresso</label>${o.imp[k] ? `<div class="ln"><span>Cópias</span>${stp('cop.' + k, o.cop[k] || 1)}</div>` : ''}</div>` : '')).join('') +
+    `<div class="note">Cada arte é uma folha frente e verso. Ex.: um cardápio de 3 folhas = 3 artes avulsas (R$ 120). A impressão é cobrada à parte, conforme quantidade, tamanho e papel, e combinamos o valor pelo WhatsApp.</div>`;
+  if (id === 'cardapio') return `<div class="seg"><button data-card="digital" class="${o.card === 'digital' ? 'on' : ''}">Digital · R$ 110</button><button data-card="online" class="${o.card === 'online' ? 'on' : ''}">Online · R$ 300 + R$ 39/mês</button></div>
+    <div class="note">${o.card === 'digital' ? '<b>Cardápio Digital:</b> apenas visual. Uma página bonita com seus produtos e preços, sem fazer pedidos.' : '<b>Cardápio Online:</b> cardápio digital personalizado onde o cliente faz o pedido, que chega pronto no WhatsApp ou lugar de preferência da loja (planilha, e-mail ou painel da cozinha com senha). A mensalidade cobre alterações e correções, como incluir um produto novo ou criar uma oferta especial.'}</div>
+    <div class="ln"><span>QR Code do cardápio</span></div>
+    <div class="seg"><button data-cqr="nao" class="${o.cardQr === 'nao' ? 'on' : ''}">Não quero</button><button data-cqr="online" class="${o.cardQr === 'online' ? 'on' : ''}">Digital · + R$ 5</button><button data-cqr="impresso" class="${o.cardQr === 'impresso' ? 'on' : ''}">Impresso</button></div>
+    ${o.cardQr === 'impresso' ? `<div class="ln"><span>Cópias</span>${stp('cardQrCop', o.cardQrCop)}</div><div class="note">Impresso: paga só a impressão, conforme a quantidade. Combinamos o valor pelo WhatsApp.</div>` : ''}`;
+  if (id === 'fin' && S.sel.has('botplus')) return `<span class="incl">Já incluso no ChatBot Plus</span>`;
+  if (id === 'videos') return `<div class="ln"><span>Vídeos de até 30s · <b>R$ 60</b> cada</span>${stp('vid30', o.vid30)}</div>
+    <div class="ln"><span>Vídeos de até 1 min · <b>R$ 100</b> cada</span>${stp('vid60', o.vid60)}</div>
+    <div class="ln"><span><b>Plano mensal:</b> 2 vídeos de até 30s por mês · <b>R$ 100/mês</b><br><small>Economize R$ 20 por mês. Sem fidelidade</small></span>${stp('vidPlano', o.vidPlano)}</div>`;
+  return '';
+}
 function renderSvcs() {
-  $('#svcs').innerHTML = SVCS.map(s => `
-  <div class="svc ${S.sel.has(s.id) ? 'sel' : ''}" data-id="${s.id}">
-    <div class="check"></div>
-    <div class="top">
-      <div class="thumb" data-video="${s.video}"><img src="videos/${s.video}.jpg" alt=""><span>▶ Exemplo</span></div>
-      <div><h3>${s.nome}</h3><p class="d">${s.d}</p></div>
-    </div>
-    <ul>${s.inc.map(i => `<li>${i}</li>`).join('')}</ul>
-    ${s.req ? `<div><span class="req">Necessário: ${s.req}</span></div>` : ''}
-    <div class="price">${s.porVideo ? `<b class="goldt">${brl(s.mes)}</b><em>por vídeo</em>` :
-      s.impl ? `<small>a partir de</small><b class="goldt">${brl(s.impl)}</b>${s.mes ? `<em>+ ${brl(s.mes)}/mês</em>` : ''}` : `<small>a partir de</small><b class="goldt">${brl(s.mes)}</b><em>/mês</em>`}</div>
-    ${s.porVideo && S.sel.has(s.id) ? `<div class="qty">Vídeos por mês: <button data-q="-1">−</button><b>${S.qtdVideos}</b><button data-q="1">+</button></div>` : ''}
-  </div>`).join('');
+  const cats = S.rec.size ? [['Recomendados pra você', [...S.rec]], ...CATS.map(([c, ids]) => [c, ids.filter(i => !S.rec.has(i))]).filter(([, ids]) => ids.length)] : CATS;
+  $('#svcs').innerHTML = `<div id="tier" class="info" style="grid-column:1/-1;display:none"></div>` + (S.rec.size ? `<div class="info" style="grid-column:1/-1">Com base nas suas respostas, separamos os serviços que mais combinam com você. Toque pra selecionar.</div>` : '') +
+    cats.map(([cat, ids]) => `<div class="cat">${cat}</div>` + ids.map(id => {
+    const s = SVCS[id], on = S.sel.has(id), op = on ? opcoes(id) : '';
+    return `<div class="svc ${on ? 'sel' : ''}" data-id="${id}">
+      <div class="check"></div>
+      <div class="top">
+        <div class="thumb" data-video="${s.video}"><img src="videos/${s.video}.jpg" alt=""><span>▶ Exemplo</span></div>
+        <div><h3>${s.nome}</h3><p class="d">${s.d}</p></div>
+      </div>
+      ${s.inc.length ? `<ul>${s.inc.map(i => `<li>${i}</li>`).join('')}</ul>` : ''}
+      ${s.req ? `<div><span class="req">Necessário: ${s.req}</span></div>` : ''}
+      ${s.obs ? `<div class="note">${s.obs}</div>` : ''}
+      <div class="price">${precoCard(id, s, on)}${s.mes ? `<em>${s.mes.startsWith('por') || s.mes.startsWith('/') ? s.mes : '+ ' + s.mes}</em>` : ''}</div>
+      ${op ? `<div class="opt">${op}</div>` : ''}
+    </div>`;
+  }).join('')).join('');
+  tierMsg();
+}
+function pctOferta(n) { return !CONFIG.ofertaAtiva ? 0 : (n >= CONFIG.minServicosMais ? CONFIG.descontoOfertaMais : CONFIG.descontoOferta); }
+function precoCard(id, s, on) {
+  const pct = pctOferta(S.sel.size + (on ? 0 : 1));
+  const m = s.preco.match(/R\$ ([\d.]+)/), v = m ? +m[1].replace('.', '') : 0;
+  if (!pct || !v || id === 'redes') return `<b class="goldt">${s.preco}</b>`;
+  const pre = s.preco.startsWith('a partir') ? '<small>a partir de</small>' : '';
+  return `${pre}<s class="old">${brl(v)}</s><b class="goldt">${brl(v * (1 - pct))}</b><span class="off">${Math.round(pct * 100)}% OFF</span>`;
+}
+function tierMsg() {
+  const el = document.getElementById('tier'); if (!el || !CONFIG.ofertaAtiva) return;
+  const n = S.sel.size, falta = CONFIG.minServicosMais - n;
+  el.style.display = n ? '' : 'none';
+  el.innerHTML = falta > 0 ? `Escolha mais <b>${falta} serviço${falta > 1 ? 's' : ''}</b> e a Oferta especial sobe de ${CONFIG.descontoOferta * 100}% para <b>${CONFIG.descontoOfertaMais * 100}% OFF</b>.`
+    : `Você ganhou <b>${CONFIG.descontoOfertaMais * 100}% OFF</b> nos serviços avulsos por levar ${n} serviços.`;
 }
 $('#svcs').addEventListener('click', e => {
-  const th = e.target.closest('.thumb'); if (th) { abrirVideo(th.dataset.video); return; }
-  const q = e.target.closest('[data-q]'); if (q) { S.qtdVideos = Math.max(1, Math.min(12, S.qtdVideos + +q.dataset.q)); renderSvcs(); updBar(); return; }
+  const th = e.target.closest('.thumb[data-video]'); if (th) { abrirVideo(th.dataset.video); return; }
+  const o = S.op;
+  const b = e.target.closest('[data-stp]');
+  if (b) {
+    const k = b.dataset.stp, d = +b.dataset.d;
+    if (k.startsWith('artes.')) { const kk = k.slice(6); o.artes[kk] = Math.max(0, Math.min(50, o.artes[kk] + d)); }
+    else if (k.startsWith('cop.')) { const kk = k.slice(4); o.cop[kk] = passoCop(o.cop[kk] || 1, d); }
+    else if (k === 'cardQrCop') o.cardQrCop = passoCop(o.cardQrCop, d);
+    else if (k === 'vid30') o.vid30 = Math.max(0, Math.min(30, o.vid30 + d));
+    else if (k === 'vid60') o.vid60 = Math.max(0, Math.min(30, o.vid60 + d));
+    else if (k === 'vidPlano') o.vidPlano = Math.max(0, Math.min(10, o.vidPlano + d));
+    renderSvcs(); updBar(); return;
+  }
+  const t = e.target.closest('[data-tog]'); if (t) { o[t.dataset.tog] = t.checked; renderSvcs(); updBar(); return; }
+  const im = e.target.closest('[data-imp]'); if (im) { o.imp[im.dataset.imp] = im.checked; renderSvcs(); updBar(); return; }
+  const cd = e.target.closest('[data-card]'); if (cd) { o.card = cd.dataset.card; renderSvcs(); updBar(); return; }
+  const cq = e.target.closest('[data-cqr]'); if (cq) { o.cardQr = cq.dataset.cqr; renderSvcs(); updBar(); return; }
+  if (e.target.closest('.opt')) return;
   const c = e.target.closest('.svc'); if (!c) return;
-  const id = c.dataset.id, s = svc(id);
-  if (S.sel.has(id)) S.sel.delete(id); else { S.sel.add(id); if (s.excl) S.sel.delete(s.excl); }
+  const id = c.dataset.id;
+  if (S.sel.has(id)) S.sel.delete(id);
+  else {
+    S.sel.add(id);
+    if (id === 'bot') S.sel.delete('botplus'); if (id === 'botplus') S.sel.delete('bot');
+    if (id === 'artes' && !Object.values(o.artes).some(Boolean)) o.artes.avulsa = 1;
+    if (id === 'videos' && !o.vid30 && !o.vid60 && !o.vidPlano) o.vid30 = 1;
+  }
   renderSvcs(); updBar();
 });
 function abrirVideo(v) { const m = $('#mv'); m.src = `videos/${v}.mp4`; m.muted = false; m.volume = 0.7; m.controls = true; $('#modal').classList.add('on'); m.play().catch(() => {}); }
 function fecharVideo() { $('#modal').classList.remove('on'); $('#mv').pause(); }
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') fecharVideo(); });
 
-// ---------- preços ----------
-function precoAvulso(ids, qtd = S.qtdVideos) {
-  let impl = 0, mes = 0;
-  ids.forEach(id => { const s = svc(id); impl += s.impl; mes += s.porVideo ? s.mes * qtd : s.mes; });
-  return {impl, mes};
+// ---------- questionário ----------
+function renderQuiz() {
+  $('#quiz').innerHTML = QUIZ.map(([k, ic, t]) => `<div class="qz ${S.quiz.has(k) ? 'sel' : ''}" data-q="${k}"><span class="qi">${ic}</span><span>${t}</span><i></i></div>`).join('');
 }
-function pedido() {
-  const c = COMBOS.find(x => x.id === S.combo);
-  const itens = new Set(S.sel); let impl = 0, mes = 0, linhas = [];
-  if (c) {
-    c.itens.forEach(i => itens.add(i));
-    impl += c.impl; mes += c.mes;
-    linhas.push({t: c.nome + ' (' + c.itens.map(i => svc(i).nome.split(' (')[0]).join(', ') + ')', impl: c.impl, mes: c.mes});
-    if (c.videos && S.sel.has('videos') && S.qtdVideos > c.videos) { const extra = (S.qtdVideos - c.videos) * svc('videos').mes; mes += extra; linhas.push({t: `+${S.qtdVideos - c.videos} vídeo(s) por mês`, impl: 0, mes: extra}); }
-  }
-  [...itens].filter(i => !c || !c.itens.includes(i)).forEach(i => {
-    const s = svc(i), p = precoAvulso([i]); impl += p.impl; mes += p.mes;
-    linhas.push({t: s.nome + (s.porVideo ? ` (${S.qtdVideos}/mês)` : ''), impl: p.impl, mes: p.mes});
-  });
-  return {itens: [...itens], impl, mes, linhas, combo: c};
-}
-function updBar() {
-  const p = pedido();
-  $('#barTot').innerHTML = S.step === 0 || S.step === 6 || !p.itens.length ? '' :
-    `<b>${brl(p.impl)}</b>${p.mes ? ` + ${brl(p.mes)}/mês` : ''}<br>${p.itens.length} serviço(s)${p.combo ? ' · ' + p.combo.nome : ''}`;
+$('#quiz').addEventListener('click', e => { const q = e.target.closest('[data-q]'); if (!q) return; const k = q.dataset.q; S.quiz.has(k) ? S.quiz.delete(k) : S.quiz.add(k); renderQuiz(); });
+function aplicarQuiz() {
+  S.rec = new Set(); QUIZ.forEach(([k, , , ids]) => { if (S.quiz.has(k)) ids.forEach(i => S.rec.add(i)); });
+  if (S.rec.has('botplus') && S.rec.has('bot') && !S.quiz.has('atender')) S.rec.delete('bot');
+  const ord = CATS.flatMap(([, ids]) => ids); S.rec = new Set(ord.filter(i => S.rec.has(i)));
 }
 
 // ---------- combos ----------
 function combosSugeridos() {
-  const sel = [...S.sel];
+  const u = unidades(); const bases = new Set(Object.keys(u).map(base));
   return COMBOS.map(c => {
-    const temTodos = c.itens.every(i => S.sel.has(i));
-    const faltam = c.itens.filter(i => !S.sel.has(i));
-    const comuns = c.itens.filter(i => S.sel.has(i)).length;
-    const conflito = c.itens.some(i => svc(i).excl && S.sel.has(svc(i).excl));
-    const qtd = c.videos || S.qtdVideos;
-    const avulso = precoAvulso(c.itens, qtd);
-    const econImpl = avulso.impl - c.impl, econMes = avulso.mes - c.mes;
-    return {c, temTodos, faltam, comuns, conflito, avulso, econImpl, econMes};
-  }).filter(x => !x.conflito && x.comuns >= 1 && (x.temTodos || x.faltam.length <= 2) && x.comuns >= Math.ceil(x.c.itens.length / 2))
-    .sort((a, b) => (b.temTodos - a.temTodos) || (b.comuns - a.comuns));
+    const keys = Object.keys(c.inc);
+    const conflito = CONFLITOS.some(([a, b]) => (u[a] && c.inc[b]) || (u[b] && c.inc[a]));
+    const comuns = keys.filter(k => u[k] || (base(k) === 'videos' && bases.has('videos'))).length;
+    const faltam = keys.filter(k => !u[k] && !(base(k) === 'videos' && bases.has('videos')));
+    const cheio = valor(c.inc);
+    return {c, conflito, comuns, faltam, cheio};
+  }).filter(x => !x.conflito && x.comuns >= Math.ceil(Object.keys(x.c.inc).length / 2) && x.faltam.length <= 1)
+    .filter(x => { if (x.faltam.length) return true; const pa = pedido('avulso'), pc = pedido(x.c.id); return (pc.impl - pc.oferta) + pc.mes <= (pa.impl - pa.oferta) + pa.mes; })
+    .sort((a, b) => (a.faltam.length - b.faltam.length) || (b.comuns - a.comuns)).slice(0, 3);
 }
-function renderCombos() {
+// pedido para uma escolha ('avulso' ou id do combo)
+function pedido(escolha = S.escolha) {
+  const u = unidades(); const c = COMBOS.find(x => x.id === escolha);
+  const extras = {};
+  Object.entries(u).forEach(([k, q]) => { const cob = c ? (c.inc[k] || 0) : 0; if (q - cob > 0) extras[k] = q - cob; });
+  const ve = valor(extras);
+  const linhas = [];
+  if (c) linhas.push({t: c.nome + ': ' + Object.entries(c.inc).map(([k, q]) => nomeU(k, q)).join(', '), impl: c.impl, mes: c.mes});
+  Object.entries(extras).forEach(([k, q]) => linhas.push({t: nomeU(k, q), impl: (U[k].impl || 0) * q, mes: (U[k].mes || 0) * q}));
+  if (S.sel.has('fin') && S.sel.has('botplus')) linhas.push({t: 'Assistente Financeiro (incluso no ChatBot Plus)', impl: 0, mes: 0});
+  impressos().forEach(t => linhas.push({t: 'Impressão: ' + t + ' (combinado à parte)', impl: 0, mes: 0}));
+  const implAvulso = ve.impl;
+  const nServ = new Set(Object.keys(extras).map(base)).size;
+  const pct = !CONFIG.ofertaAtiva ? 0 : (nServ >= CONFIG.minServicosMais ? CONFIG.descontoOfertaMais : CONFIG.descontoOferta);
+  const oferta = implAvulso * pct;
+  return {combo: c, linhas, implAvulso, oferta, pct, impl: (c ? c.impl : 0) + ve.impl, mes: (c ? c.mes : 0) + ve.mes, itens: Object.keys(u).concat(c ? Object.keys(c.inc).filter(k => !u[k]) : [])};
+}
+const precoTxt = (impl, mes) => [impl ? brl(impl) : '', mes ? (impl ? '+ ' : '') + brl(mes) + '/mês' : ''].filter(Boolean).join(' ') || 'R$ 0';
+function renderCmp() {
+  const pa = pedido('avulso');
+  $('#cmpSel').innerHTML = `<div class="combo ${S.escolha === 'avulso' ? 'sel' : ''}" data-esc="avulso"><div class="pick"></div>
+    <div><h3>Só os serviços que escolhi</h3><ul class="lst">${pa.linhas.map(l => `<li>${l.t}</li>`).join('')}</ul>
+    ${pa.oferta ? `<span class="save">Oferta especial ${Math.round(pa.pct * 100)}%: − ${brl(pa.oferta)}</span>` : ''}</div>
+    <div class="pr">${pa.oferta ? `<s>${precoTxt(pa.impl, 0)}</s>` : ''}<b class="goldt">${pa.impl ? brl(pa.impl - pa.oferta) : brl(pa.mes)}</b>${pa.impl && pa.mes ? `<small style="color:#f2d899">+ ${brl(pa.mes)}/mês</small>` : !pa.impl ? '<small style="color:#f2d899">/mês</small>' : ''}</div></div>`;
   const list = combosSugeridos();
-  $('#comboSub').textContent = list.length ? 'Com base no que você escolheu, estes combos saem mais em conta:' : 'Nenhum combo combina com o que você escolheu. Pode seguir!';
-  $('#combos').innerHTML = list.map(x => `
-  <div class="combo ${S.combo === x.c.id ? 'sel' : ''}" data-combo="${x.c.id}">
-    <div><h3>${x.c.nome}${x.c.top ? '<span class="tag">MAIS PEDIDO</span>' : ''}</h3>
-      <p>${x.c.itens.map(i => svc(i).nome.split(' (')[0] + (svc(i).porVideo ? ` (${x.c.videos}/mês)` : '')).join(' + ')}</p>
-      ${x.faltam.length ? `<p style="color:#f2d899;margin-top:4px">Inclui também: ${x.faltam.map(i => svc(i).nome.split(' (')[0]).join(', ')}</p>` : ''}
-      ${(x.econImpl > 0 || x.econMes > 0) ? `<span class="save">Economize ${[x.econImpl > 0 ? brl(x.econImpl) : '', x.econMes > 0 ? brl(x.econMes) + '/mês' : ''].filter(Boolean).join(' + ')}</span>` : ''}
-    </div>
-    <div class="pr"><s>${x.avulso.impl ? brl(x.avulso.impl) : ''}${x.avulso.mes ? (x.avulso.impl ? ' + ' : '') + brl(x.avulso.mes) + '/mês' : ''}</s>
-      <b class="goldt">${x.c.impl ? brl(x.c.impl) : brl(x.c.mes)}</b>${x.c.impl && x.c.mes ? `<small style="color:#f2d899">+ ${brl(x.c.mes)}/mês</small>` : !x.c.impl ? '<small style="color:#f2d899">/mês</small>' : ''}</div>
-  </div>`).join('');
-  $('#noCombo').classList.toggle('sel', !S.combo);
+  $('#combos').innerHTML = list.map(x => {
+    const p = pedido(x.c.id); const implFinal = p.impl - p.oferta;
+    const econ = (x.cheio.impl - x.c.impl) + (x.cheio.mes - x.c.mes);
+    return `<div class="combo ${S.escolha === x.c.id ? 'sel' : ''}" data-esc="${x.c.id}"><div class="pick"></div>
+      <div><h3>${x.c.nome}${x.c.top ? '<span class="tag">MAIS PEDIDO</span>' : ''}</h3><p>${x.c.d}</p>
+        <ul class="lst">${Object.entries(x.c.inc).map(([k, q]) => `<li>${nomeU(k, q)}</li>`).join('')}</ul>
+        ${x.faltam.length ? `<div class="x">Inclui também: ${x.faltam.map(k => U[k].n).join(', ')}</div>` : ''}
+        ${p.linhas.length > 1 ? `<div class="x">+ seus outros serviços: ${p.linhas.slice(1).map(l => l.t).join(', ')}</div>` : ''}
+        ${econ > 0 ? `<span class="save">Combo economiza ${brl(x.cheio.impl - x.c.impl > 0 ? x.cheio.impl - x.c.impl : x.cheio.mes - x.c.mes)}${x.cheio.impl - x.c.impl > 0 ? '' : '/mês'}</span>` : ''}</div>
+      <div class="pr"><s>${precoTxt(x.cheio.impl + (p.impl - x.c.impl > 0 ? p.impl - x.c.impl : 0), x.cheio.mes + (p.mes - x.c.mes))}</s><b class="goldt">${p.impl ? brl(implFinal) : brl(p.mes)}</b>${p.impl && p.mes ? `<small style="color:#f2d899">+ ${brl(p.mes)}/mês</small>` : !p.impl ? '<small style="color:#f2d899">/mês</small>' : ''}</div></div>`;
+  }).join('');
 }
-document.querySelector('[data-step="2"]').addEventListener('click', e => {
-  const c = e.target.closest('.combo'); if (!c) return; S.combo = c.dataset.combo || ''; renderCombos(); updBar();
-});
+$('[data-step="3"]').addEventListener('click', e => { const c = e.target.closest('[data-esc]'); if (!c) return; S.escolha = c.dataset.esc; renderCmp(); updBar(); });
+
+function updBar() {
+  tierMsg();
+  const p = pedido(); const n = Object.keys(unidades()).length;
+  $('#barTot').innerHTML = S.step <= 1 || S.step === 7 || !S.sel.size ? '' :
+    (p.oferta ? `<s class="old">${brl(p.impl)}</s> ` : '') + `<b>${precoTxt(p.impl - p.oferta, p.mes)}</b><br>` +
+    (p.oferta ? `<span class="offb">Oferta ${Math.round(p.pct * 100)}% OFF · economia de ${brl(p.oferta)}</span>` : `${S.sel.size} serviço(s)${p.combo ? ' · ' + p.combo.nome : ''}`);
+}
 
 // ---------- perguntas ----------
 const F = (id, label, type = 'text', opt = {}) => ({id, label, type, ...opt});
@@ -314,14 +534,22 @@ const PERG = {
   geral: ['Sobre você e o negócio', [F('negocio', 'Nome do negócio', 'text', {req: 1}), F('responsavel', 'Seu nome', 'text', {req: 1}), F('cpfcnpj', 'CPF ou CNPJ', 'text', {o: 'pro recibo e contrato'}),
     F('whatsapp', 'Seu WhatsApp (com DDD)', 'tel', {req: 1}), F('email', 'Seu e-mail', 'email', {req: 1}), F('ramo', 'Ramo do negócio', 'text', {ph: 'Ex: barbearia, lanchonete, clínica'}),
     F('endereco', 'Endereço', 'text'), F('horario', 'Horário de funcionamento', 'text', {ph: 'Ex: seg a sáb, 9h às 20h'}), F('instagram', 'Instagram do negócio', 'text', {ph: '@seunegocio'})]],
-  tabela: ['📋 Tabela de preços / cardápio', [F('tab_itens', 'Produtos ou serviços com preços', 'textarea', {ph: 'Ex: Corte – R$ 45\nBarba – R$ 35', o: 'ou envie uma foto da tabela atual abaixo'}),
-    F('tab_foto', 'Foto da tabela atual ou dos produtos', 'file', {multi: 1}), F('tab_logo', 'Logo do negócio', 'file'), F('tab_cores', 'Cores da marca', 'text', {ph: 'Ex: preto e dourado (ou "não tenho, quero sugestão")'}),
-    F('tab_uso', 'Onde vai usar', 'check', {ops: ['Instagram', 'WhatsApp', 'Impresso']}), F('tab_ref', 'Algum estilo que você gosta?', 'text', {o: 'link ou descrição'})]],
-  bot: ['🤖 ChatBot no WhatsApp', [F('bot_chip', 'Número do chip do bot (com DDD)', 'tel', {req: 1}), F('bot_saudacao', 'Como o bot deve cumprimentar?', 'text', {ph: 'Ex: Olá! Bem-vindo(a) à Barbearia X 💈'}),
-    F('bot_faq', 'Perguntas mais comuns e as respostas', 'textarea', {ph: 'Ex: Aceita cartão? Sim, débito e crédito.\nTem estacionamento? Sim, na rua de trás.'}),
+  link: ['🔗 Link da Bio', [F('lk_links', 'Quais links devem aparecer?', 'textarea', {ph: 'Ex: WhatsApp, Instagram, iFood, localização, cardápio'}), F('lk_logo', 'Logo do negócio', 'file'), F('lk_cores', 'Cores da marca', 'text')]],
+  site: ['🌐 Site Personalizado', [F('st_objetivo', 'O que o site precisa ter?', 'textarea', {req: 1, ph: 'Ex: página inicial, serviços, fotos, contato, agendamento...'}), F('st_ref', 'Sites que você gosta (referências)', 'text', {o: 'links'}),
+    F('st_dominio', 'Já tem domínio (ex: seunegocio.com.br)?', 'radio', {ops: ['Sim', 'Não', 'Não sei']}), F('st_logo', 'Logo e fotos', 'file', {multi: 1})],
+    'O valor final do site é combinado pelo WhatsApp, conforme o tamanho e a complexidade.'],
+  artes: ['🎨 Tabelas e Artes', [F('art_desc', 'O que deve ter em cada arte?', 'textarea', {ph: 'Ex: 1 tabela de preços (Corte R$ 45, Barba R$ 35), 1 cartaz de promoção...'}), F('art_qr', 'Pra onde o QR Code deve levar?', 'text', {o: 'se escolheu QR Code', ph: 'Ex: meu Instagram, link da bio, avaliação no Google'}), F('art_foto', 'Fotos, tabela atual ou referências', 'file', {multi: 1}), F('art_logo', 'Logo do negócio', 'file'),
+    F('art_cores', 'Cores da marca', 'text', {ph: 'Ex: preto e dourado (ou "não tenho, quero sugestão")'}), F('art_tamanho', 'Tamanho da impressão', 'text', {o: 'se for imprimir, ex: A4, A5, 10x15'})]],
+  wabiz: ['💬 WhatsApp Business', [F('wb_num', 'Número do WhatsApp Business (com DDD)', 'tel', {req: 1}), F('wb_produtos', 'Produtos ou serviços pro catálogo', 'textarea', {ph: 'Nome, preço e descrição'}), F('wb_fotos', 'Fotos dos produtos', 'file', {multi: 1})]],
+  cardapio: ['🛒 Cardápio', [F('cp_itens', 'Cardápio completo com preços', 'textarea', {req: 1, ph: 'Ex: Pizza Calabresa G – R$ 55'}), F('cp_destino', 'Onde os pedidos devem chegar? (só Cardápio Online)', 'text', {ph: 'Ex: WhatsApp (11) 9..., e-mail, planilha, painel da cozinha'}),
+    F('cp_tipo', 'Tipo de pedido', 'check', {ops: ['Mesa', 'Retirada', 'Delivery']}), F('cp_fotos', 'Fotos dos produtos', 'file', {multi: 1})]],
+  fin: ['📊 Assistente Financeiro', [F('fi_dono', 'WhatsApp de quem vai usar o assistente', 'tel', {req: 1}), F('fi_cont', 'O que você quer acompanhar?', 'check', {ops: ['Ganhos', 'Gastos', 'Lucro', 'Produtos mais vendidos', 'Movimento de clientes']}),
+    F('fi_hoje', 'Como você controla hoje?', 'text', {ph: 'Ex: caderno, planilha, não controlo'})]],
+  bot: ['🤖 ChatBot no WhatsApp', [F('bot_chip', 'Número do chip do bot (com DDD)', 'tel', {req: 1}), F('bot_saudacao', 'Como o bot deve cumprimentar?', 'text', {ph: 'Ex: Olá! Bem-vindo(a) à Barbearia X'}),
+    F('bot_faq', 'Perguntas mais comuns e as respostas', 'textarea', {ph: 'Ex: Aceita cartão? Sim, débito e crédito.'}),
     F('bot_atend', 'Quem atende quando o cliente pede um atendente?', 'textarea', {ph: 'Nome e WhatsApp de cada atendente'})],
     'O <b>chip precisa ser só do bot</b> (um número que não é usado no celular pessoal). Pode ser um chip pré-pago comum.'],
-  botplus: ['📅 Agenda do ChatBot+', [F('bp_servicos', 'Serviços com duração e preço', 'textarea', {req: 1, ph: 'Ex: Corte – 40 min – R$ 45\nBarba – 30 min – R$ 35'}),
+  botplus: ['📅 Agenda do ChatBot Plus', [F('bp_servicos', 'Serviços com duração e preço', 'textarea', {req: 1, ph: 'Ex: Corte – 40 min – R$ 45'}),
     F('bp_dias', 'Dias de atendimento', 'check', {ops: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']}), F('bp_horas', 'Horário de atendimento e almoço', 'text', {ph: 'Ex: 9h às 20h, almoço 12h às 13h'}),
     F('bp_prof', 'Quantos profissionais atendem ao mesmo tempo?', 'number'), F('bp_dono', 'WhatsApp do dono (pro painel e avisos)', 'tel', {req: 1}),
     F('bp_gmail', 'E-mail Google (Gmail) pra receber a agenda', 'email', {req: 1}), F('bp_antec', 'Antecedência mínima pra marcar', 'select', {ops: ['30 minutos', '1 hora', '1h30', '2 horas', '1 dia']}),
@@ -329,13 +557,14 @@ const PERG = {
   gmn: ['📍 Google Meu Negócio', [F('gmn_tem', 'Já tem perfil no Google?', 'radio', {ops: ['Sim', 'Não', 'Não sei']}), F('gmn_gmail', 'E-mail Google do dono do negócio', 'email', {req: 1}),
     F('gmn_cat', 'Categoria do negócio', 'text', {ph: 'Ex: Barbearia'}), F('gmn_desc', 'Descrição curta do negócio', 'textarea'), F('gmn_fotos', 'Fotos (fachada, ambiente, equipe, produtos)', 'file', {multi: 1})],
     'O perfil fica <b>na sua conta Google</b>. Depois, você só adiciona a Passo na Web como administradora: no perfil, <b>Configurações → Pessoas e acesso → Adicionar → passonaweb@gmail.com</b>. A gente te ajuda nisso!'],
-  videos: ['🎬 Vídeos', [F('vid_redes', 'Onde vai postar', 'check', {ops: ['Instagram', 'TikTok']}), F('vid_quem', 'Quem grava?', 'radio', {ops: ['A Passo na Web grava no local', 'Eu mando os vídeos e vocês editam']}),
-    F('vid_ref', 'Vídeos de referência que você gosta', 'text', {o: 'links'}), F('vid_dias', 'Melhores dias e horários pra gravar', 'text')]],
-  redes: ['📱 Gestão de redes sociais', [F('red_fb', 'Tem página no Facebook ligada ao Instagram?', 'radio', {ops: ['Sim', 'Não', 'Não sei']}),
+  videos: ['🎬 Vídeos', [F('vid_redes', 'Onde vai postar', 'check', {ops: ['Instagram', 'TikTok']}), F('vid_ref', 'Vídeos de referência que você gosta', 'text', {o: 'links'}),
+    F('vid_obs', 'Algo importante sobre os vídeos?', 'textarea')],
+    'Você grava os vídeos (e a narração, se quiser) e manda pelo WhatsApp. A Passo na Web faz a edição.'],
+  redes: ['📱 Redes sociais', [F('red_fb', 'Tem página no Facebook ligada ao Instagram?', 'radio', {ops: ['Sim', 'Não', 'Não sei']}),
     F('red_objetivo', 'Principal objetivo', 'select', {ops: ['Mais clientes', 'Mais seguidores', 'Divulgar promoções', 'Fortalecer a marca']}),
     F('red_publico', 'Quem é o seu cliente?', 'text', {ph: 'Ex: homens de 18 a 40 anos do bairro'}), F('red_evitar', 'Algo que NÃO pode aparecer nos posts?', 'text'),
-    F('red_aprova', 'Quem aprova os posts antes de publicar?', 'text', {ph: 'Nome e WhatsApp'}), F('red_ref', 'Perfis de referência ou concorrentes', 'text')],
-    'Não precisa mandar senha. O acesso é feito pelo <b>Meta Business Suite</b>, adicionando a Passo na Web como parceira. A gente te mostra o passo a passo.'],
+    F('red_ref', 'Perfis de referência ou concorrentes', 'text')],
+    'Não precisa mandar senha. Na Gestão Completa, o acesso é feito pelo <b>Meta Business Suite</b>, adicionando a Passo na Web como parceira.'],
 };
 function campo(f) {
   const lab = `<label for="${f.id}">${f.label}${f.req ? ' *' : ''}${f.o ? ` <span class="o">(${f.o})</span>` : ''}</label>`;
@@ -347,17 +576,18 @@ function campo(f) {
 }
 let formFeito = '';
 function renderForm() {
-  const p = pedido(); const secs = ['geral', ...['tabela', 'bot', 'botplus', 'gmn', 'videos', 'redes'].filter(k => p.itens.includes(k) || (k === 'bot' && p.itens.includes('botplus')))];
+  const bs = new Set(pedido().itens.map(base));
+  const secs = ['geral', ...['botplus', 'bot', 'fin', 'cardapio', 'wabiz', 'gmn', 'site', 'redes', 'videos', 'artes', 'link'].filter(k => bs.has(k) || (k === 'bot' && bs.has('botplus')))];
   const chave = secs.join(',');
-  if (chave === formFeito) return;  // mantém o que já foi digitado
-  const antigos = coletar(true);
+  if (chave === formFeito) return;
+  const antigos = coletar();
   $('#form').innerHTML = secs.map(k => { const [t, fs, info] = PERG[k]; return `<fieldset><legend>${t}</legend>${info ? `<div class="info">${info}</div>` : ''}${fs.map(campo).join('')}</fieldset>`; }).join('');
   Object.entries(antigos).forEach(([k, v]) => { const el = document.getElementById(k); if (el && typeof v === 'string' && el.type !== 'file') el.value = v; });
   formFeito = chave;
 }
-function coletar(soTexto) {
-  const out = {}; const form = $('#form');
-  form.querySelectorAll('input,textarea,select').forEach(el => {
+function coletar() {
+  const out = {};
+  $('#form').querySelectorAll('input,textarea,select').forEach(el => {
     if (el.type === 'file') return;
     if (el.type === 'checkbox') { if (el.checked) (out[el.name] = out[el.name] || []).push(el.value); return; }
     if (el.type === 'radio') { if (el.checked) out[el.name] = el.value; return; }
@@ -378,7 +608,7 @@ function validarForm() {
 function calcular() {
   const p = pedido(); const forma = document.querySelector('[name=forma]:checked').value; const div = document.querySelector('[name=divisao]:checked').value;
   let impl = p.impl; const desc = [];
-  if (promoOn() && impl > 0) { const v = impl * CONFIG.descontoLancamento; desc.push({t: `Oferta especial! Por tempo limitado (${CONFIG.descontoLancamento * 100}% OFF)`, v}); impl -= v; }
+  if (p.oferta > 0) { desc.push({t: `Oferta especial! Por tempo limitado (${Math.round(p.pct * 100)}% OFF nos serviços avulsos)`, v: p.oferta}); impl -= p.oferta; }
   if (forma === 'pix' && impl > 0) { const v = impl * CONFIG.descontoPix; desc.push({t: `💠 Pix (${CONFIG.descontoPix * 100}% OFF)`, v}); impl -= v; }
   const primeira = p.mes * (1 - CONFIG.descontoPrimeiraMensalidade);
   const agora = div === 'metade' ? impl / 2 : impl;
@@ -387,19 +617,20 @@ function calcular() {
 function htmlResumo(r) {
   const parc = v => r.forma === '3x' ? ` <span class="muted">(ou 3x de ${brl(v / 3)})</span>` : r.forma === '6x' ? ` <span class="muted">(6x de ≈ ${brl(v * (1 + CONFIG.acrescimo6x) / 6)} com juros)</span>` : '';
   return `<div style="font-weight:700;margin-bottom:6px">Resumo do pedido</div>` +
-    r.p.linhas.map(l => `<div class="row"><span>${l.t}</span><span>${l.impl ? brl(l.impl) : ''}${l.mes ? (l.impl ? ' + ' : '') + brl(l.mes) + '/mês' : ''}</span></div>`).join('') +
-    (r.p.impl ? `<div class="row tot"><span>Implantação</span><span>${brl(r.p.impl)}</span></div>` : '') +
+    r.p.linhas.map(l => `<div class="row"><span>${l.t}</span><span>${l.impl || l.mes ? precoTxt(l.impl, l.mes) : ''}</span></div>`).join('') +
+    (r.p.impl ? `<div class="row tot"><span>Valor único</span><span>${brl(r.p.impl)}</span></div>` : '') +
     r.desc.map(d => `<div class="row disc"><span>${d.t}</span><span>− ${brl(d.v)}</span></div>`).join('') +
-    (r.p.impl ? `<div class="row tot"><span>Implantação com desconto</span><span class="goldt">${brl(r.implFinal)}</span></div>` : '') +
+    (r.p.impl ? `<div class="row tot"><span>Valor único com desconto</span><span class="goldt">${brl(r.implFinal)}</span></div>` : '') +
     (r.p.impl ? (r.div === 'metade' ? `<div class="row"><span>Agora (50%)</span><span><b>${brl(r.agora)}</b>${parc(r.agora)}</span></div><div class="row"><span>Na entrega (50%)${r.p.mes ? ' + 1ª mensalidade' : ''}</span><span>${brl(r.agora)}${parc(r.agora)}</span></div>`
       : `<div class="row"><span>A pagar agora</span><span><b>${brl(r.agora)}</b>${parc(r.agora)}</span></div>`) : '') +
     (r.p.mes ? `<div class="row tot"><span>Mensalidade</span><span>${brl(r.p.mes)}/mês</span></div>
       <div class="row disc"><span>🎁 1ª mensalidade com ${CONFIG.descontoPrimeiraMensalidade * 100}% OFF</span><span>${brl(r.primeira)}</span></div>
-      <div class="muted">A 1ª mensalidade é cobrada quando o serviço começar a funcionar (junto com a entrega). As próximas vencem todo mês na mesma data.</div>` : '') +
+      <div class="muted">Sem fidelidade. A 1ª mensalidade é cobrada quando o serviço começar a funcionar. As próximas vencem todo mês na mesma data.</div>` : '') +
+    (S.sel.has('site') ? `<div class="muted" style="margin-top:6px">O valor do site é o mínimo. O valor final é combinado pelo WhatsApp, conforme a complexidade.</div>` : '') +
     `<div class="muted" style="margin-top:8px">📲 O link de pagamento do Mercado Pago é enviado no seu WhatsApp em até 24h.</div>`;
 }
 function renderPay() { const r = calcular(); $('#divBox').style.display = r.p.impl ? '' : 'none'; $('#sum').innerHTML = htmlResumo(r); }
-document.querySelector('[data-step="4"]').addEventListener('change', renderPay);
+document.querySelector('[data-step="5"]').addEventListener('change', renderPay);
 
 // ---------- envio ----------
 async function arquivos() {
@@ -407,7 +638,7 @@ async function arquivos() {
   for (const el of $('#form').querySelectorAll('input[type=file]')) {
     for (const f of el.files) {
       let data, tipo = f.type, nome = f.name;
-      if (f.type.startsWith('image/')) {  // reduz a imagem pra enviar rápido
+      if (f.type.startsWith('image/')) {
         const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(f); });
         const k = Math.min(1, 1800 / Math.max(img.width, img.height)); const cv = document.createElement('canvas');
         cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
@@ -423,50 +654,53 @@ async function arquivos() {
 async function enviar() {
   const r = calcular(); const resp = coletar();
   const payload = {
-    quando: new Date().toISOString(), respostas: resp, servicos: r.p.itens.map(i => svc(i).nome), combo: r.p.combo ? r.p.combo.nome : '',
-    qtdVideos: r.p.itens.includes('videos') ? (r.p.combo && r.p.combo.videos && !S.sel.has('videos') ? r.p.combo.videos : S.qtdVideos) : 0,
+    quando: new Date().toISOString(), respostas: resp, servicos: r.p.linhas.map(l => l.t), combo: r.p.combo ? r.p.combo.nome : '',
+    videos: S.sel.has('videos') ? {ate30s: S.op.vid30, ate1min: S.op.vid60, planosMensais: S.op.vidPlano} : null, impressao: impressos(),
     formaPagamento: {pix: 'Pix', '3x': 'Cartão 3x sem juros', '6x': 'Cartão até 6x com juros'}[r.forma], divisao: r.div === 'metade' ? '50% agora + 50% na entrega' : 'Tudo agora',
     implantacaoCheia: r.p.impl, descontos: r.desc.map(d => `${d.t}: -${brl(d.v)}`), implantacaoFinal: Math.round(r.implFinal * 100) / 100, pagarAgora: Math.round(r.agora * 100) / 100,
     mensalidade: r.p.mes, primeiraMensalidade: r.primeira, divulgacao: $('#divulga').checked, aceiteTermos: true, arquivos: await arquivos(),
   };
-  if (CONFIG.endpoint) {
-    await fetch(CONFIG.endpoint, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(payload)});
-  } else { console.log('Sem endpoint configurado. Pedido:', payload); }
+  if (CONFIG.endpoint) await fetch(CONFIG.endpoint, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(payload)});
+  else console.log('Sem endpoint configurado. Pedido:', payload);
   $('#sumFinal').innerHTML = htmlResumo(r);
-  const msg = `Olá! Acabei de enviar meu pedido pela página da Passo na Web 👣\n\nNegócio: ${resp.negocio}\nServiços: ${payload.servicos.join(', ')}${payload.combo ? '\nCombo: ' + payload.combo : ''}\nPagamento: ${payload.formaPagamento}`;
-  $('#waBtn').href = CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}` : 'https://instagram.com/passonaweb';
-  if (!CONFIG.whatsapp) $('#waBtn').textContent = '📩 Falar no Instagram';
+  const msg = `Olá! Acabei de enviar meu pedido pela página da Passo na Web.\n\nNegócio: ${resp.negocio}\n${payload.combo ? 'Combo: ' + payload.combo + '\n' : ''}Serviços: ${payload.servicos.join('; ')}\nPagamento: ${payload.formaPagamento}`;
+  $('#waBtn').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 }
 
 // ---------- navegação ----------
-const ROT = ['Começar', 'Continuar', 'Continuar', 'Continuar', 'Continuar', 'Enviar pedido'];
+// passos: 0 início, 1 questionário, 2 serviços, 3 comparação, 4 perguntas, 5 pagamento, 6 termos, 7 enviado
+const ROT = ['Começar', 'Ver recomendações', 'Continuar', 'Continuar', 'Continuar', 'Continuar', 'Enviar pedido'];
 function ir(n) {
   S.step = n;
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.step === n));
-  $('#prog').innerHTML = Array.from({length: N_STEPS}, (_, i) => `<i class="${i < n || (n === 6) ? 'on' : i === n ? 'on' : ''}"></i>`).join('');
-  $('#back').style.visibility = n > 0 && n < 6 ? 'visible' : 'hidden';
+  $('#prog').innerHTML = Array.from({length: N_STEPS}, (_, i) => `<i class="${i < n || n === 7 ? 'on' : ''}"></i>`).join('');
+  $('#back').style.visibility = n > 0 && n < 7 ? 'visible' : 'hidden';
   $('#next').textContent = ROT[n] || '';
-  $('#bar').style.display = n === 6 || n === 0 ? 'none' : '';
-  if (n === 1) renderSvcs(); if (n === 2) renderCombos(); if (n === 3) renderForm(); if (n === 4) renderPay();
+  $('#bar').style.display = n === 7 || n === 0 ? 'none' : '';
+  if (n === 1) renderQuiz(); if (n === 2) renderSvcs(); if (n === 3) renderCmp(); if (n === 4) renderForm(); if (n === 5) renderPay();
   updBar(); window.scrollTo({top: 0, behavior: 'smooth'});
 }
-$('#back').onclick = () => { let n = S.step - 1; if (n === 2 && !combosSugeridos().length) n = 1; ir(Math.max(0, n)); };
+function pularQuiz() { S.quiz.clear(); S.rec = new Set(); ir(2); }
+$('#back').onclick = () => { let n = S.step - 1; if (n === 3 && !combosSugeridos().length) n = 2; ir(Math.max(0, n)); };
 $('#next').onclick = async () => {
   const n = S.step;
-  if (n === 1 && !S.sel.size) { alertBar('Escolha pelo menos um serviço 🙂'); return; }
-  if (n === 1) { if (S.combo && !combosSugeridos().some(x => x.c.id === S.combo)) S.combo = ''; ir(combosSugeridos().length ? 2 : 3); return; }
-  if (n === 3 && !validarForm()) { alertBar('Preencha os campos obrigatórios (*)'); return; }
-  if (n === 5) {
+  if (n === 1) { if (!S.quiz.size) { alertBar('Escolha pelo menos uma opção, ou toque em Pular'); return; } aplicarQuiz(); ir(2); return; }
+  if (n === 2 && !S.sel.size) { alertBar('Escolha pelo menos um serviço'); return; }
+  if (n === 2 && S.sel.has('artes') && !Object.values(S.op.artes).some(Boolean)) { alertBar('Escolha pelo menos um item em Tabelas e Artes'); return; }
+  if (n === 2) { if (S.escolha !== 'avulso' && !combosSugeridos().some(x => x.c.id === S.escolha)) S.escolha = 'avulso'; ir(combosSugeridos().length ? 3 : 4); return; }
+  if (n === 4 && !validarForm()) { alertBar('Preencha os campos obrigatórios (*)'); return; }
+  if (n === 6) {
     if (!$('#aceite').checked) { $('#errTerms').style.display = 'block'; return; }
     $('#next').disabled = true; $('#next').textContent = 'Enviando...';
-    try { await enviar(); ir(6); } catch (e) { alertBar('Não foi possível enviar. Tente de novo.'); }
+    try { await enviar(); ir(7); } catch (e) { alertBar('Não foi possível enviar. Tente de novo.'); }
     $('#next').disabled = false; return;
   }
   ir(n + 1);
 };
-function alertBar(t) { const b = $('#barTot'); const old = b.innerHTML; b.innerHTML = `<b style="color:var(--red)">${t}</b>`; setTimeout(() => updBar(), 2200); }
-$('#promoHero').innerHTML = promoOn() ? `<div class="promo">Oferta especial! Por tempo limitado · 30% OFF na implantação</div>` : '';
+function alertBar(t) { $('#barTot').innerHTML = `<b style="color:var(--red)">${t}</b>`; setTimeout(() => updBar(), 2200); }
+$('#promoHero').innerHTML = CONFIG.ofertaAtiva ? `<div class="promo">Oferta especial! Por tempo limitado · até ${CONFIG.descontoOfertaMais * 100}% OFF nos serviços avulsos</div>` : '';
 ir(0);
+
 </script>
 </body>
 </html>
